@@ -5,18 +5,39 @@ from dataclasses import FrozenInstanceError
 import pytest
 
 from os_lab_studio.context import AppContext
+from os_lab_studio.application.monitoring_service import MonitoringService
+from tests.fakes import FakeSystemProbe
 
 
 def test_app_name() -> None:
-    """프로그램 이름이 정상적으로 저장되는지 검사한다."""
-    context = AppContext(app_name="OS Lab Studio")
+    service = MonitoringService(FakeSystemProbe())
+
+    context = AppContext(
+        app_name="OS Lab Studio",
+        monitoring_service=service,
+    )
 
     assert context.app_name == "OS Lab Studio"
 
 
 def test_context_is_frozen() -> None:
-    """객체 생성 후 필드 변경이 불가능한지 검사한다."""
-    context = AppContext(app_name="OS Lab Studio")
+    service = MonitoringService(FakeSystemProbe())
+
+    context = AppContext(
+        app_name="OS Lab Studio",
+        monitoring_service=service,
+    )
 
     with pytest.raises(FrozenInstanceError):
         context.app_name = "New Studio"
+
+
+def test_monitoring_service_injection() -> None:
+    service = MonitoringService(FakeSystemProbe())
+
+    context = AppContext(
+        app_name="OS Lab Studio",
+        monitoring_service=service,
+    )
+
+    assert context.monitoring_service is service

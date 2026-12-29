@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from os_lab_studio.application.monitoring_service import MonitoringService
+
 
 @dataclass(frozen=True)
 class AppContext:
@@ -18,3 +20,4 @@ class AppContext:
     """
 
     app_name: str
+    monitoring_service: MonitoringService

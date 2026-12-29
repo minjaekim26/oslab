@@ -14,16 +14,23 @@ from PySide6.QtWidgets import QApplication
 from os_lab_studio.context import AppContext
 from os_lab_studio.presentation.main_window import MainWindow
 
+from os_lab_studio.application.monitoring_service import MonitoringService
+from os_lab_studio.infrastructure.psutil_system_probe import PsutilSystemProbe
+
 # 한국어 화면의 기본 글꼴. 없으면 Qt가 다음 후보를 고른다.
 _UI_FONT_FAMILIES = ("Malgun Gothic", "Segoe UI")
 
-
 def build_context() -> AppContext:
-    """실행에 필요한 객체를 만들어 문맥으로 묶는다.
+    """프로그램 실행에 필요한 객체를 생성하고 연결한다."""
 
-    실습 서비스가 생기면 이 함수 안에서 생성해 AppContext에 넣는다.
-    """
-    return AppContext(app_name="OS Lab Studio")
+    probe = PsutilSystemProbe()
+    service = MonitoringService(probe)
+
+    return AppContext(
+        app_name="OS Lab Studio",
+        monitoring_service=service,
+    )
+
 
 
 def create_application(argv: list[str] | None = None) -> QApplication:
